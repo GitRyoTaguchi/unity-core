@@ -1,0 +1,31 @@
+.poly-list-header {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+    padding-bottom: 4px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(127, 127, 127, 0.4);
+}
+
+.poly-list-title {
+    flex-grow: 1;
+    -unity-font-style: bold;
+    font-size: 13px;
+}
+
+.poly-list-item {
+    margin-top: 6px;
+    padding: 4px 6px;
+    border-left-width: 4px;
+    border-radius: 3px;
+}
+
+.poly-list-toolbar {
+    flex-direction: row;
+    align-items: center;
+}
+
+.poly-list-type {
+    flex-grow: 1;
+    -unity-font-style: bold;
+}

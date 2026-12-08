@@ -1,0 +1,10 @@
+{
+    "name": "UnityCore.Runtime",
+    "rootNamespace": "UnityCore",
+    "references": [
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "autoReferenced": true
+}

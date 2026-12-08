@@ -1,0 +1,12 @@
+{
+    "name": "UnityCore.Editor",
+    "rootNamespace": "UnityCore",
+    "references": [
+        "UnityCore.Runtime",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

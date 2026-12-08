@@ -1,0 +1,13 @@
+{
+    "name": "com.gitryotaguchi.unity-core",
+    "version": "0.1.0",
+    "displayName": "Unity Core",
+    "description": "プロジェクト共通の基盤機能(シングルトン、ログ、ScrollGrid、マスタ、デバッグ、スマートUI選択)",
+    "unity": "6000.0",
+    "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.unity.ugui": "2.0.0",
+        "com.unity.inputsystem": "1.18.0",
+        "com.unity.modules.uielements": "1.0.0"
+    }
+}

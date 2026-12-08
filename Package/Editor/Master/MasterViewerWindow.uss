@@ -1,0 +1,109 @@
+/* ライト/ダーク両テーマで破綻しないよう、色は半透明のグレーとエディタ標準色の上乗せで表現する */
+
+/* ---- 左ペイン: マスタ一覧 ---- */
+
+.mv-search {
+    width: 100%;
+    margin: 4px 0;
+}
+
+.mv-list-item {
+    -unity-text-align: middle-left;
+    padding-left: 10px;
+}
+
+.mv-list .unity-collection-view__item:hover {
+    background-color: rgba(127, 127, 127, 0.18);
+}
+
+/* ---- 右ペイン: ヘッダー ---- */
+
+.mv-title {
+    -unity-text-align: middle-left;
+    -unity-font-style: bold;
+    font-size: 13px;
+    padding-left: 10px;
+}
+
+.mv-spacer {
+    flex-grow: 1;
+}
+
+.mv-count {
+    -unity-text-align: middle-center;
+    font-size: 11px;
+    margin-right: 8px;
+    padding: 1px 9px;
+    border-radius: 9px;
+    background-color: rgba(70, 130, 220, 0.28);
+}
+
+/* ---- フィルタ ---- */
+
+.mv-filter {
+    margin: 6px 8px 4px 8px;
+    padding: 2px 8px 6px 8px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: rgba(127, 127, 127, 0.4);
+    background-color: rgba(127, 127, 127, 0.1);
+}
+
+.mv-filter-actions {
+    flex-direction: row;
+    align-items: center;
+}
+
+.mv-filter-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 3px;
+}
+
+.mv-filter-column {
+    width: 160px;
+}
+
+.mv-filter-operator {
+    width: 100px;
+}
+
+.mv-filter-value {
+    flex-grow: 1;
+}
+
+.mv-filter-remove {
+    width: 24px;
+}
+
+/* ---- テーブル ---- */
+
+.mv-table {
+    flex-grow: 1;
+    margin: 4px 8px 8px 8px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: rgba(127, 127, 127, 0.4);
+}
+
+.mv-table .unity-multi-column-header__column {
+    -unity-font-style: bold;
+    background-color: rgba(127, 127, 127, 0.22);
+}
+
+.mv-cell {
+    -unity-text-align: middle-left;
+    padding-left: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mv-cell--number {
+    -unity-text-align: middle-right;
+    padding-right: 8px;
+}
+
+.mv-cell--null {
+    -unity-font-style: italic;
+    opacity: 0.45;
+}
