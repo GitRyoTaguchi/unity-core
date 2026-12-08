@@ -28,15 +28,37 @@ using Logger = UnityCore.Logger;
 
 ## マスタ
 
-プロジェクト側で用意するもの:
+### 手順
 
-- `IMasterEntry` を実装するモデル
-- JSON を読み込んで `MasterDatabaseBase.SetEntriesForImport` へ渡すインポータ
-- 実行時に `MasterDatabaseBase` を読み込み、`CreateMaster()` で保持する管理クラス
+1. `IMasterEntry` を実装するモデルを作る。
+2. `Project Settings > UnityCore Master` で、JSON の場所、アセットの場所、生成コードの出力先と名前空間を指定する。
+3. `UnityCore/Master/Generate Code` でコードを生成する。
+4. `<型名>.json`（`{ "records": [...] }`）を置き、`UnityCore/Master/Import` で取り込む。
+5. 実行時にマスタアセットを読み込み、`MasterManager.Instance.Load(...)` へ渡す。
 
-読み込みとインポートは Addressables などの方式に依存するため、このパッケージには含めていない。
+アセットの読み込み方法（Addressables、Resources、直接参照など）は、このパッケージでは決めない。
 
-出力先は `Project Settings > UnityCore Master` で設定する。コードは `UnityCore/Master/Generate Code` で生成する。
+### インポートのカスタム
+
+`MasterImporter` を継承して override する。派生クラスは自動で使われる（プロジェクトに1つまで）。
+
+| メソッド | 用途 |
+| --- | --- |
+| `ReadJson` | JSON の取得元やファイル名を変える |
+| `Validate` | 検証を追加する（`base` を呼ぶと Id の重複確認が残る） |
+| `OnDatabaseImported` | 取り込んだアセットを Addressables などへ登録する |
+
+マスタごとの JSON の解釈を変える場合は、`MasterJsonImporter<TEntry>` を継承する。
+
+```csharp
+public sealed class MyMasterImporter : MasterImporter
+{
+    protected override void OnDatabaseImported(MasterDatabaseBase database, string assetPath)
+    {
+        // ラベルやアドレスの付け方はプロジェクトで決める
+    }
+}
+```
 
 ## デバッグオプション
 
