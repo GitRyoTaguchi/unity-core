@@ -18,14 +18,6 @@
 "com.gitryotaguchi.unity-core": "https://github.com/GitRyoTaguchi/unity-core.git?path=/Package"
 ```
 
-編集するときは、参照を一時的に `file:<このリポジトリの絶対パス>/Package` に切り替える。
-
-`UnityEngine.Logger` と名前が重なるため、`UnityEngine` を using するファイルでは次の別名を使う。
-
-```csharp
-using Logger = UnityCore.Logger;
-```
-
 ## マスタ
 
 ### 手順
