@@ -177,7 +177,7 @@ namespace UnityCore.Editor.Master
             if (database == null)
             {
                 tableContainer.Add(new HelpBox(
-                    $"{assetPath} がありません。マスタのインポートを実行してください", HelpBoxMessageType.Warning));
+                    $"{assetPath} がありません。UnityCore/Master/Import を実行してください", HelpBoxMessageType.Warning));
                 return;
             }
 
