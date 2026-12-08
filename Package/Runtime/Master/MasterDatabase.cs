@@ -11,10 +11,10 @@ namespace UnityCore.Master
         public abstract IMaster CreateMaster();
 
         /// <summary> インポータからのベイク専用 </summary>
-        internal abstract void SetEntriesForImport(Array entries);
+        public abstract void SetEntriesForImport(Array entries);
 
         /// <summary> ビューア専用。型を知らずにエントリを取り出す </summary>
-        internal abstract Array GetEntriesForViewer();
+        public abstract Array GetEntriesForViewer();
     }
 
     /// <summary> マスタごとの具象SOはコード生成でこのクラスを継承して作られる </summary>
@@ -32,13 +32,13 @@ namespace UnityCore.Master
         }
 
         /// <summary> 取り込み用にエントリを設定する </summary>
-        internal override void SetEntriesForImport(Array entries)
+        public override void SetEntriesForImport(Array entries)
         {
             this.entries = (TEntry[])entries;
         }
 
         /// <summary> ビューア表示用にエントリ配列を返す </summary>
-        internal override Array GetEntriesForViewer()
+        public override Array GetEntriesForViewer()
         {
             return entries;
         }
