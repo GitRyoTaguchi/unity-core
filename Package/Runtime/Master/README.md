@@ -54,6 +54,8 @@ JSON が元データで、ScriptableObject はそこから作る実行用の生�
 
 `UnityCore/Master/Viewer` で、取り込んだマスタを表形式で確認する。キーワード検索、列ごとの絞り込み、並べ替えができる。
 
+![マスタビューア](Documentation~/master-viewer.png)
+
 ## インポートのカスタム
 
 Editor 用のアセンブリで `MasterImporter` を継承して override する。派生クラスは自動で使われる（プロジェクトに 1 つまで）。
