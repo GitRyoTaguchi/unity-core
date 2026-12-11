@@ -1,14 +1,28 @@
 # unity-core
 
-複数の Unity プロジェクトで使う基盤機能のパッケージ。
+複数の Unity プロジェクトで使う基盤機能のパッケージ（`com.gitryotaguchi.unity-core`）。
 
-| 機能 | 内容 | 名前空間 |
+## ツール一覧
+
+名前を押すと、役割と使い方の説明が開く。
+
+### ゲームで使うもの
+
+| ツール | できること | 名前空間 |
 | --- | --- | --- |
-| 共通基盤 | `SingletonBase` `SingletonMonoBehaviour` `Logger` | `UnityCore` |
-| UI | `ScrollGrid` `ScrollGridItem` | `UnityCore.UI` |
-| マスタ | `IMasterEntry` `MasterDatabase` `MasterTable`、コード生成、ビューア、JSON 解釈の部品、SerializeReference 配列の編集欄 | `UnityCore.Master` / `UnityCore.Editor.Master` |
-| デバッグ | 実機用メニュー（左上ダブルタップ）、タップ可視化、オプション Window | `UnityCore.DebugTools` |
-| スマート UI 選択 | `Tools/Smart UI Selection` | `UnityCore.Editor.SmartUISelection` |
+| [シングルトン](Package/Runtime/Common/README.md) | 1 つだけ存在するクラスを作る基底クラス | `UnityCore` |
+| [Logger](Package/Runtime/Logger/README.md) | エディタでだけ出力するログ | `UnityCore` |
+| [ScrollGrid](Package/Runtime/UI/README.md) | 項目を使い回すスクロール Grid | `UnityCore.UI` |
+| [マスタ](Package/Runtime/Master/README.md) | JSON の定義データを ScriptableObject にして使う | `UnityCore.Master` |
+| [デバッグ機能](Package/Runtime/DebugTools/README.md) | 実機用のデバッグメニュー、タップ可視化 | `UnityCore.DebugTools` |
+
+### エディタで使うもの
+
+| ツール | できること |
+| --- | --- |
+| [Smart UI Selection](Package/Editor/SmartUISelection/README.md) | Scene ビューで手前の UI を正しく選択する |
+
+マスタのコード生成・インポート・ビューアと、デバッグオプションの Window は、上の各ツールの説明にまとめている。
 
 ## 導入
 
@@ -17,54 +31,3 @@
 ```json
 "com.gitryotaguchi.unity-core": "https://github.com/GitRyoTaguchi/unity-core.git?path=/Package"
 ```
-
-## マスタ
-
-### 手順
-
-1. `IMasterEntry` を実装するモデルを作る。
-2. `Project Settings > UnityCore Master` で、JSON の場所、アセットの場所、生成コードの出力先と名前空間を指定する。
-3. `UnityCore/Master/Generate Code` でコードを生成する。
-4. `<型名>.json`（`{ "records": [...] }`）を置き、`UnityCore/Master/Import` で取り込む。
-5. 実行時にマスタアセットを読み込み、`MasterManager.Instance.Load(...)` へ渡す。
-
-アセットの読み込み方法（Addressables、Resources、直接参照など）は、このパッケージでは決めない。
-
-### インポートのカスタム
-
-`MasterImporter` を継承して override する。派生クラスは自動で使われる（プロジェクトに1つまで）。
-
-| メソッド | 用途 |
-| --- | --- |
-| `ReadJson` | JSON の取得元やファイル名を変える |
-| `Validate` | 検証を追加する（`base` を呼ぶと Id の重複確認が残る） |
-| `OnDatabaseImported` | 取り込んだアセットを Addressables などへ登録する |
-
-マスタごとの JSON の解釈を変える場合は、`MasterJsonImporter<TEntry>` を継承する。
-
-```csharp
-public sealed class MyMasterImporter : MasterImporter
-{
-    protected override void OnDatabaseImported(MasterDatabaseBase database, string assetPath)
-    {
-        // ラベルやアドレスの付け方はプロジェクトで決める
-    }
-}
-```
-
-## デバッグオプション
-
-プロジェクト固有の項目は `DebugOptionRegistry.Register` で追加する。実行時とエディタの Window の両方に出すため、次の2つの属性を付けたメソッドから呼ぶ。
-
-```csharp
-#if UNITY_EDITOR
-[UnityEditor.InitializeOnLoadMethod]
-#endif
-[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-private static void Register()
-{
-    DebugOptionRegistry.Register(PlayerInvincible);
-}
-```
-
-パッケージを入れると、エディタと Development Build ではデバッグメニューが自動で生成される。
