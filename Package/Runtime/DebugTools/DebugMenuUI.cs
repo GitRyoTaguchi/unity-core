@@ -22,10 +22,28 @@ namespace UnityCore.DebugTools
         // 変更中の印・選択中の強調に使う色
         public static readonly Color AccentColor = new Color(0.43f, 0.78f, 0.47f, 1f);
 
+        // ボタンの文字サイズ
+        private const int ButtonFontSize = 22;
+
+        // 入力欄の文字サイズ
+        private const int InputFontSize = 20;
+
+        // スライダーのつまみの大きさ。指で掴みやすいよう標準より大きくする
+        private static readonly Vector2 SliderHandleSize = new Vector2(28f, 16f);
+
+        // スライダーの溝の色
+        private static readonly Color SliderTrackColor = new Color(0.12f, 0.12f, 0.16f, 1f);
+
         // 日本語をOSフォントフォールバックで表示するためLegacy Textを使う
         private static Font font = null;
 
         public static Font Font => font ??= Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+        /// <summary> リッチテキストで文字に色を付ける </summary>
+        public static string Colorize(string text, Color color)
+        {
+            return $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{text}</color>";
+        }
 
         /// <summary> RectTransform付きのUIオブジェクトを生成する </summary>
         public static GameObject CreateObject(string name, Transform parent)
@@ -59,7 +77,7 @@ namespace UnityCore.DebugTools
             var button = buttonObject.AddComponent<Button>();
             button.targetGraphic = image;
 
-            var text = CreateText("Label", buttonObject.transform, label, 22, TextAnchor.MiddleCenter);
+            var text = CreateText("Label", buttonObject.transform, label, ButtonFontSize, TextAnchor.MiddleCenter);
             Stretch(text.rectTransform, Vector2.zero, Vector2.zero);
             return button;
         }
@@ -73,12 +91,12 @@ namespace UnityCore.DebugTools
 
             var input = inputObject.GetComponent<InputField>();
             input.textComponent.font = Font;
-            input.textComponent.fontSize = 20;
+            input.textComponent.fontSize = InputFontSize;
             input.textComponent.alignment = TextAnchor.MiddleLeft;
 
             var placeholderText = (Text)input.placeholder;
             placeholderText.font = Font;
-            placeholderText.fontSize = 20;
+            placeholderText.fontSize = InputFontSize;
             placeholderText.alignment = TextAnchor.MiddleLeft;
             placeholderText.text = placeholder;
             return input;
@@ -92,9 +110,9 @@ namespace UnityCore.DebugTools
             sliderObject.transform.SetParent(parent, false);
 
             var slider = sliderObject.GetComponent<Slider>();
-            sliderObject.transform.Find("Background").GetComponent<Image>().color = new Color(0.12f, 0.12f, 0.16f, 1f);
+            sliderObject.transform.Find("Background").GetComponent<Image>().color = SliderTrackColor;
             slider.fillRect.GetComponent<Image>().color = AccentColor;
-            slider.handleRect.sizeDelta = new Vector2(28f, 16f);
+            slider.handleRect.sizeDelta = SliderHandleSize;
             return slider;
         }
 

@@ -8,12 +8,13 @@ namespace UnityCore.DebugTools
     /// <summary> 表示側が型引数を知らずに選択肢を扱うためのEnumオプションの窓口 </summary>
     public interface IDebugEnumOption
     {
-        // 以下3つはDebugOptionの同名メンバーが実装する。表示側がDebugOptionへキャストせずに済むよう窓口へ出している
+        // 以下2つはDebugOptionの同名メンバーが実装する。表示側がDebugOptionへキャストせずに済むよう窓口へ出している
         string Label { get; }
 
         string Description { get; }
 
-        bool IsModified { get; }
+        // 種類によらない共通の行の生成に使うため、DebugOptionとして取り出す
+        DebugOption Option { get; }
 
         // 選択肢の表示名(enumの定義順)
         IReadOnlyList<string> ChoiceNames { get; }
@@ -32,6 +33,8 @@ namespace UnityCore.DebugTools
         private static readonly string[] ChoiceNameArray = Array.ConvertAll(ChoiceValues, value => value.ToString());
 
         public IReadOnlyList<string> ChoiceNames => ChoiceNameArray;
+
+        DebugOption IDebugEnumOption.Option => this;
 
         public int SelectedIndex
         {

@@ -24,6 +24,9 @@ namespace UnityCore.DebugTools
         // ヘッダー(戻る・タイトル・閉じる)の高さ
         private const float HeaderHeight = 60f;
 
+        // ヘッダー内の部品の高さ。ヘッダーの下に検索欄との間隔を残す
+        private const float HeaderContentHeight = HeaderHeight - WindowPadding * 0.5f;
+
         // 検索欄の行の高さ
         private const float SearchRowHeight = 52f;
 
@@ -32,6 +35,48 @@ namespace UnityCore.DebugTools
 
         // ルートを表示しているときのタイトル
         private const string RootTitle = "デバッグオプション";
+
+        // 基準解像度に対して画面の幅と高さのどちらを優先してスケールするか(0.5で均等)
+        private const float CanvasMatchWidthOrHeight = 0.5f;
+
+        // ヘッダーのタイトルの文字サイズ
+        private const int TitleFontSize = 26;
+
+        // ヘッダーの戻る・閉じるボタンの幅
+        private const float HeaderButtonWidth = 140f;
+
+        // ボタンと隣の部品との間隔
+        private const float ButtonGap = 10f;
+
+        // タイトルが戻る・閉じるボタンに重ならないよう、左右に空ける幅
+        private const float TitleSideSpace = HeaderButtonWidth + ButtonGap;
+
+        // 検索欄の右に空ける幅(「変更中のみ」ボタンの幅と間隔)
+        private const float SearchInputRightSpace = ModifiedOnlyButtonWidth + ButtonGap;
+
+        // 「変更中のみ」ボタンの幅
+        private const float ModifiedOnlyButtonWidth = 170f;
+
+        // 検索欄の行と一覧の間隔
+        private const float SearchRowBottomMargin = 12f;
+
+        // 一覧の行の外側の余白
+        private const int ContentPadding = 8;
+
+        // 一覧の行どうしの間隔
+        private const float ContentSpacing = 8f;
+
+        // スクロールの感度
+        private const float ScrollSensitivity = 40f;
+
+        // 背面のUIへのタップを遮断するブロッカーの色
+        private static readonly Color BlockerColor = new Color(0f, 0f, 0f, 0.6f);
+
+        // メニューウィンドウの色。背面のゲーム画面の文字が透けて読みにくくならないよう不透明にする
+        private static readonly Color WindowColor = new Color(0.16f, 0.16f, 0.22f, 1f);
+
+        // 一覧の背景色
+        private static readonly Color ScrollAreaColor = new Color(0f, 0f, 0f, 0.2f);
 
         // UIレイアウトの基準解像度
         private static readonly Vector2 ReferenceResolution = new Vector2(1280f, 720f);
@@ -97,7 +142,7 @@ namespace UnityCore.DebugTools
             var scaler = canvasObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = ReferenceResolution;
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.matchWidthOrHeight = CanvasMatchWidthOrHeight;
 
             canvasObject.AddComponent<GraphicRaycaster>();
             return canvasObject;
@@ -162,12 +207,11 @@ namespace UnityCore.DebugTools
             // 背面UIへのタップを遮断する半透明ブロッカー
             var blocker = DebugMenuUI.CreateObject("Blocker", root.transform);
             DebugMenuUI.Stretch((RectTransform)blocker.transform, Vector2.zero, Vector2.zero);
-            blocker.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.6f);
+            blocker.AddComponent<Image>().color = BlockerColor;
 
             var window = DebugMenuUI.CreateObject("Window", blocker.transform);
             ((RectTransform)window.transform).sizeDelta = WindowSize;
-            // 背面のゲーム画面の文字が行の後ろに透けて読みにくくならないよう不透明にする
-            window.AddComponent<Image>().color = new Color(0.16f, 0.16f, 0.22f, 1f);
+            window.AddComponent<Image>().color = WindowColor;
 
             CreateHeader(window.transform);
             CreateSearchRow(window.transform);
@@ -179,18 +223,18 @@ namespace UnityCore.DebugTools
         private void CreateHeader(Transform windowTransform)
         {
             var header = DebugMenuUI.CreateObject("Header", windowTransform);
-            DebugMenuUI.StretchTop((RectTransform)header.transform, WindowPadding, HeaderHeight - WindowPadding * 0.5f, WindowPadding, WindowPadding);
+            DebugMenuUI.StretchTop((RectTransform)header.transform, WindowPadding, HeaderContentHeight, WindowPadding, WindowPadding);
 
             var back = DebugMenuUI.CreateButton("BackButton", header.transform, "＜ 戻る", DebugMenuUI.ButtonColor);
-            SetSideRect((RectTransform)back.transform, 0f, 140f);
+            SetSideRect((RectTransform)back.transform, 0f, HeaderButtonWidth);
             back.onClick.AddListener(GoBack);
             backButton = back.gameObject;
 
-            titleText = DebugMenuUI.CreateText("Title", header.transform, RootTitle, 26, TextAnchor.MiddleCenter);
-            DebugMenuUI.Stretch(titleText.rectTransform, new Vector2(150f, 0f), new Vector2(-150f, 0f));
+            titleText = DebugMenuUI.CreateText("Title", header.transform, RootTitle, TitleFontSize, TextAnchor.MiddleCenter);
+            DebugMenuUI.Stretch(titleText.rectTransform, new Vector2(TitleSideSpace, 0f), new Vector2(-TitleSideSpace, 0f));
 
             var close = DebugMenuUI.CreateButton("CloseButton", header.transform, "閉じる", DebugMenuUI.ButtonColor);
-            SetSideRect((RectTransform)close.transform, 1f, 140f);
+            SetSideRect((RectTransform)close.transform, 1f, HeaderButtonWidth);
             close.onClick.AddListener(() => menuRoot.SetActive(false));
         }
 
@@ -201,7 +245,7 @@ namespace UnityCore.DebugTools
             DebugMenuUI.StretchTop((RectTransform)searchRow.transform, WindowPadding + HeaderHeight, SearchRowHeight, WindowPadding, WindowPadding);
 
             var input = DebugMenuUI.CreateInputField("SearchInput", searchRow.transform, "検索(名前・説明・フォルダ)");
-            DebugMenuUI.Stretch((RectTransform)input.transform, Vector2.zero, new Vector2(-180f, 0f));
+            DebugMenuUI.Stretch((RectTransform)input.transform, Vector2.zero, new Vector2(-SearchInputRightSpace, 0f));
             input.onValueChanged.AddListener(value =>
             {
                 query = value;
@@ -210,7 +254,7 @@ namespace UnityCore.DebugTools
             });
 
             var modifiedOnlyButton = DebugMenuUI.CreateButton("ModifiedOnlyButton", searchRow.transform, "変更中のみ", DebugMenuUI.ButtonColor);
-            SetSideRect((RectTransform)modifiedOnlyButton.transform, 1f, 170f);
+            SetSideRect((RectTransform)modifiedOnlyButton.transform, 1f, ModifiedOnlyButtonWidth);
             modifiedOnlyImage = (Image)modifiedOnlyButton.targetGraphic;
             modifiedOnlyButton.onClick.AddListener(() =>
             {
@@ -224,9 +268,9 @@ namespace UnityCore.DebugTools
         private void CreateScrollArea(Transform windowTransform)
         {
             var scrollArea = DebugMenuUI.CreateObject("ScrollArea", windowTransform);
-            float top = WindowPadding + HeaderHeight + SearchRowHeight + 12f;
+            float top = WindowPadding + HeaderHeight + SearchRowHeight + SearchRowBottomMargin;
             DebugMenuUI.Stretch((RectTransform)scrollArea.transform, new Vector2(WindowPadding, WindowPadding), new Vector2(-WindowPadding, -top));
-            scrollArea.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.2f);
+            scrollArea.AddComponent<Image>().color = ScrollAreaColor;
 
             var viewport = DebugMenuUI.CreateObject("Viewport", scrollArea.transform);
             DebugMenuUI.Stretch((RectTransform)viewport.transform, Vector2.zero, Vector2.zero);
@@ -242,8 +286,8 @@ namespace UnityCore.DebugTools
             contentRoot.sizeDelta = Vector2.zero;
 
             var layout = content.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(8, 8, 8, 8);
-            layout.spacing = 8f;
+            layout.padding = new RectOffset(ContentPadding, ContentPadding, ContentPadding, ContentPadding);
+            layout.spacing = ContentSpacing;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
@@ -255,7 +299,7 @@ namespace UnityCore.DebugTools
             scrollRect.content = contentRoot;
             scrollRect.horizontal = false;
             scrollRect.movementType = ScrollRect.MovementType.Clamped;
-            scrollRect.scrollSensitivity = 40f;
+            scrollRect.scrollSensitivity = ScrollSensitivity;
         }
 
         /// <summary> 状態(選択肢画面・絞り込み・フォルダ)に応じてヘッダーと一覧を作り直す </summary>
