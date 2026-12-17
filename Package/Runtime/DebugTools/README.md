@@ -26,7 +26,7 @@
 
 | ツリー | 検索 |
 | --- | --- |
-| ![エディタのツリー表示](Documentation~/editor-tree.png) | ![エディタの検索](Documentation~/editor-search.png) |
+| ![エディタのツリー表示](https://github.com/user-attachments/assets/99ce3657-4754-4d19-9568-5ee98f7fb267) | ![エディタの検索](https://github.com/user-attachments/assets/90463d3e-710c-459e-bc8e-d228c524feff) |
 
 ### ゲーム画面
 
@@ -35,11 +35,11 @@ Enum の項目をタップすると選択肢の画面が開き、選ぶと元の
 
 | ルート | フォルダの中 | 各種の項目 |
 | --- | --- | --- |
-| ![ルート](Documentation~/runtime-root.png) | ![フォルダ](Documentation~/runtime-folder.png) | ![各種の項目](Documentation~/runtime-controls.png) |
+| ![ルート](https://github.com/user-attachments/assets/ded88014-d9b3-41a0-b596-71ac8ab7e3c9) | ![フォルダの中](https://github.com/user-attachments/assets/24061eba-d139-492a-bd1e-2f9c4de4b7f1) | ![各種の項目](https://github.com/user-attachments/assets/7e906fa6-f216-4eef-9310-ff75a36c40ab) |
 
 | Enum の選択 | 検索 |
 | --- | --- |
-| ![Enumの選択](Documentation~/runtime-enum.png) | ![検索](Documentation~/runtime-search.png) |
+| ![Enumの選択](https://github.com/user-attachments/assets/6ee34754-4725-4528-a333-18ff78ace167) | ![検索](https://github.com/user-attachments/assets/47165b4c-413d-4514-968b-f54c1ad80178) |
 
 ## 項目の種類
 
