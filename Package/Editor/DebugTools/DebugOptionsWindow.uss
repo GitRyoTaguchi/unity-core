@@ -1,9 +1,5 @@
 /* ライト/ダーク両テーマで破綻しないよう、色は半透明のグレーと彩度を抑えたアクセントで表現する */
 
-.dbg-help {
-    margin: 6px 8px 0 8px;
-}
-
 .dbg-root {
     flex-grow: 1;
     padding: 4px 8px 8px 8px;

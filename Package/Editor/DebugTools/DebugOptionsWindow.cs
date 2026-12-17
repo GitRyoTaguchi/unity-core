@@ -59,12 +59,6 @@ namespace UnityCore.Editor.DebugTools
             rootVisualElement.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>(StyleSheetPath));
             rootVisualElement.Add(CreateToolbar());
 
-            var helpBox = new HelpBox(
-                "設定はローカル(PlayerPrefs)に保持される。エディタとDevelopment Buildでのみ有効で、リリースビルドには含まれない。",
-                HelpBoxMessageType.Info);
-            helpBox.AddToClassList("dbg-help");
-            rootVisualElement.Add(helpBox);
-
             content = new ScrollView();
             content.AddToClassList("dbg-root");
             rootVisualElement.Add(content);

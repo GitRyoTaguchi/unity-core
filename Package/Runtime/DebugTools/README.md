@@ -23,21 +23,10 @@
 
 フォルダは折りたたみで開閉する。開閉の状態は、エディタを閉じるまで保持される。
 
-| ツリー | 検索 |
-| --- | --- |
-| ![エディタのツリー表示](Documentation~/editor-tree.png) | ![エディタの検索](Documentation~/editor-search.png) |
-
 ### ゲーム画面
 
 フォルダをタップすると、その中身の画面に切り替わる。上部の「戻る」で親のフォルダへ戻る。
-
-| ルート | フォルダの中 | 各種の項目 |
-| --- | --- | --- |
-| ![ルート](Documentation~/runtime-root.png) | ![フォルダ](Documentation~/runtime-folder.png) | ![各種の項目](Documentation~/runtime-controls.png) |
-
-| Enum の選択 | 検索 |
-| --- | --- |
-| ![Enumの選択](Documentation~/runtime-enum.png) | ![検索](Documentation~/runtime-search.png) |
+Enum の項目をタップすると選択肢の画面が開き、選ぶと元の画面へ戻る。
 
 ## 項目の種類
 
