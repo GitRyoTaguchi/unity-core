@@ -48,12 +48,6 @@ namespace UnityCore.DebugTools
         {
         }
 
-        /// <summary> ドロップダウン行を生成する </summary>
-        public override TRow CreateRow<TRow>(IDebugOptionRowFactory<TRow> factory)
-        {
-            return factory.CreateEnum(this);
-        }
-
         /// <summary> 名前で保存された値を読み込む。enumから消えた名前なら初期値を返す </summary>
         protected override TEnum Load()
         {

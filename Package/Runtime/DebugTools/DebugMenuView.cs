@@ -337,7 +337,7 @@ namespace UnityCore.DebugTools
             }
             foreach (var entry in folder.Options)
             {
-                entry.Option.CreateRow(rowFactory);
+                rowFactory.CreateOption(entry.Option);
             }
         }
 
@@ -359,7 +359,7 @@ namespace UnityCore.DebugTools
                 {
                     rowFactory.CreatePathCaption(entry.FolderPath);
                 }
-                entry.Option.CreateRow(rowFactory);
+                rowFactory.CreateOption(entry.Option);
             }
         }
 

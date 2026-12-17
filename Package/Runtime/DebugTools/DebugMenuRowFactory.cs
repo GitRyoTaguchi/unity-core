@@ -7,9 +7,10 @@ namespace UnityCore.DebugTools
 {
     /// <summary>
     /// 実機デバッグメニューの一覧に並べる行(フォルダ・各種項目・選択肢など)を生成する。
-    /// 項目の行は共通の入口(CreateOptionRow)で土台・名前と説明・変更中の印・値変更時の更新をまとめて作り、種類ごとの関数は固有の操作部品だけを足す。
+    /// 項目の行は公開関数CreateOptionから生成する。中で項目のクラスごとに種類別の関数へ振り分け、
+    /// 土台・名前と説明・変更中の印・値変更時の更新は共通の関数(CreateOptionRow)がまとめて作る。種類別の関数は固有の操作部品だけを足す。
     /// </summary>
-    internal sealed class DebugMenuRowFactory : IDebugOptionRowFactory<GameObject>
+    internal sealed class DebugMenuRowFactory
     {
         // フォルダ行の高さ
         private const float FolderRowHeight = 68f;
@@ -124,6 +125,28 @@ namespace UnityCore.DebugTools
             this.openEnumChoices = openEnumChoices;
         }
 
+        /// <summary> 項目の行を生成する。項目のクラスに応じた行を作る </summary>
+        public GameObject CreateOption(DebugOption option)
+        {
+            switch (option)
+            {
+                case DebugBoolOption boolOption:
+                    return CreateBool(boolOption);
+                case DebugIntOption intOption:
+                    return CreateInt(intOption);
+                case DebugFloatOption floatOption:
+                    return CreateFloat(floatOption);
+                case IDebugEnumOption enumOption:
+                    return CreateEnum(enumOption);
+                case DebugStringOption stringOption:
+                    return CreateString(stringOption);
+                case DebugActionOption actionOption:
+                    return CreateAction(actionOption);
+                default:
+                    throw new NotSupportedException($"デバッグメニューが未対応の項目: {option.GetType().Name}");
+            }
+        }
+
         /// <summary> フォルダ行を生成する。配下の変更件数を右端に表示する </summary>
         public GameObject CreateFolder(DebugOptionFolder folder, Action onClick)
         {
@@ -176,7 +199,7 @@ namespace UnityCore.DebugTools
         }
 
         /// <summary> 行全体のタップでON/OFFを切り替える行を生成する </summary>
-        public GameObject CreateBool(DebugBoolOption option)
+        private GameObject CreateBool(DebugBoolOption option)
         {
             var row = CreateOptionRow(option, RowLayout.Tappable, DebugMenuUI.RowColor, () => BuildBoolLabel(option));
             row.Button.onClick.AddListener(() => option.Enabled = !option.Enabled);
@@ -184,21 +207,21 @@ namespace UnityCore.DebugTools
         }
 
         /// <summary> 整数スライダーの行を生成する </summary>
-        public GameObject CreateInt(DebugIntOption option)
+        private GameObject CreateInt(DebugIntOption option)
         {
             return CreateSliderRow(option, option.Min, option.Max, true, () => option.Value,
                 value => option.Value = Mathf.RoundToInt(value), () => option.Value.ToString());
         }
 
         /// <summary> 小数スライダーの行を生成する </summary>
-        public GameObject CreateFloat(DebugFloatOption option)
+        private GameObject CreateFloat(DebugFloatOption option)
         {
             return CreateSliderRow(option, option.Min, option.Max, false, () => option.Value,
                 value => option.Value = value, () => option.Value.ToString("0.###"));
         }
 
         /// <summary> 選択中の値を表示し、タップで選択肢画面を開く行を生成する </summary>
-        public GameObject CreateEnum(IDebugEnumOption option)
+        private GameObject CreateEnum(IDebugEnumOption option)
         {
             var row = CreateOptionRow(option.Option, RowLayout.Tappable, DebugMenuUI.RowColor,
                 () => BuildLabel(option.Label, option.Description), EnumValueSpace);
@@ -210,7 +233,7 @@ namespace UnityCore.DebugTools
         }
 
         /// <summary> 名前と説明の下に文字入力欄を置く行を生成する。入力の確定時に保存する </summary>
-        public GameObject CreateString(DebugStringOption option)
+        private GameObject CreateString(DebugStringOption option)
         {
             var row = CreateOptionRow(option, RowLayout.WithControl, DebugMenuUI.RowColor);
 
@@ -223,7 +246,7 @@ namespace UnityCore.DebugTools
         }
 
         /// <summary> タップで処理を実行する行を生成する。実行できない状態なら押せない </summary>
-        public GameObject CreateAction(DebugActionOption option)
+        private GameObject CreateAction(DebugActionOption option)
         {
             var row = CreateOptionRow(option, RowLayout.Tappable, DebugMenuUI.ActionRowColor,
                 () => BuildLabel(ActionMark + option.Label, option.Description));

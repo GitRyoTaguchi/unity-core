@@ -20,12 +20,6 @@ namespace UnityCore.DebugTools
             Max = max;
         }
 
-        /// <summary> スライダー行を生成する </summary>
-        public override TRow CreateRow<TRow>(IDebugOptionRowFactory<TRow> factory)
-        {
-            return factory.CreateInt(this);
-        }
-
         /// <summary> 範囲外の値を範囲内へ丸める </summary>
         protected override int Normalize(int value)
         {

@@ -40,9 +40,6 @@ namespace UnityCore.DebugTools
         {
         }
 
-        /// <summary> 種類に応じた表示行を生成する。種類の追加時に表示側の対応漏れをコンパイルエラーで検出するためのダブルディスパッチ </summary>
-        public abstract TRow CreateRow<TRow>(IDebugOptionRowFactory<TRow> factory);
-
         /// <summary> 値の変更を購読者へ通知する </summary>
         protected void NotifyChanged()
         {

@@ -12,12 +12,6 @@ namespace UnityCore.DebugTools
         {
         }
 
-        /// <summary> 入力フィールド行を生成する </summary>
-        public override TRow CreateRow<TRow>(IDebugOptionRowFactory<TRow> factory)
-        {
-            return factory.CreateString(this);
-        }
-
         /// <summary> 未入力とnullを同じ扱いにするため空文字へそろえる </summary>
         protected override string Normalize(string value)
         {

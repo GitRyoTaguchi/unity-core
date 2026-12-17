@@ -33,12 +33,6 @@ namespace UnityCore.DebugTools
             }
             action();
         }
-
-        /// <summary> ボタン行を生成する </summary>
-        public override TRow CreateRow<TRow>(IDebugOptionRowFactory<TRow> factory)
-        {
-            return factory.CreateAction(this);
-        }
     }
 }
 #endif

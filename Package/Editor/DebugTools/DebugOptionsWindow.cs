@@ -177,7 +177,7 @@ namespace UnityCore.Editor.DebugTools
                 card.Add(path);
             }
 
-            card.Add(option.CreateRow(new RowFactory(refreshers)));
+            card.Add(new RowFactory(refreshers).CreateOption(option));
 
             var description = new Label(option.Description);
             description.AddToClassList("dbg-option-description");
@@ -228,8 +228,8 @@ namespace UnityCore.Editor.DebugTools
             }
         }
 
-        /// <summary> 項目の種類ごとにUI Toolkitの操作部品を生成する </summary>
-        private sealed class RowFactory : IDebugOptionRowFactory<VisualElement>
+        /// <summary> 項目の操作部品を生成する。公開関数CreateOptionで項目のクラスごとに種類別の関数へ振り分ける </summary>
+        private sealed class RowFactory
         {
             // 他の場所での変更を部品へ反映する処理の登録先
             private readonly List<Action> refreshers;
@@ -240,29 +240,51 @@ namespace UnityCore.Editor.DebugTools
                 this.refreshers = refreshers;
             }
 
+            /// <summary> 項目のクラスに応じたUI Toolkitの操作部品を生成する </summary>
+            public VisualElement CreateOption(DebugOption option)
+            {
+                switch (option)
+                {
+                    case DebugBoolOption boolOption:
+                        return CreateBool(boolOption);
+                    case DebugIntOption intOption:
+                        return CreateInt(intOption);
+                    case DebugFloatOption floatOption:
+                        return CreateFloat(floatOption);
+                    case IDebugEnumOption enumOption:
+                        return CreateEnum(enumOption);
+                    case DebugStringOption stringOption:
+                        return CreateString(stringOption);
+                    case DebugActionOption actionOption:
+                        return CreateAction(actionOption);
+                    default:
+                        throw new NotSupportedException($"デバッグオプションWindowが未対応の項目: {option.GetType().Name}");
+                }
+            }
+
             /// <summary> トグルを生成する </summary>
-            public VisualElement CreateBool(DebugBoolOption option)
+            private VisualElement CreateBool(DebugBoolOption option)
             {
                 var toggle = new Toggle(option.Label);
                 return Bind(toggle, () => option.Enabled, value => option.Enabled = value);
             }
 
             /// <summary> 数値入力欄付きの整数スライダーを生成する </summary>
-            public VisualElement CreateInt(DebugIntOption option)
+            private VisualElement CreateInt(DebugIntOption option)
             {
                 var slider = new SliderInt(option.Label, option.Min, option.Max) { showInputField = true };
                 return Bind(slider, () => option.Value, value => option.Value = value);
             }
 
             /// <summary> 数値入力欄付きの小数スライダーを生成する </summary>
-            public VisualElement CreateFloat(DebugFloatOption option)
+            private VisualElement CreateFloat(DebugFloatOption option)
             {
                 var slider = new Slider(option.Label, option.Min, option.Max) { showInputField = true };
                 return Bind(slider, () => option.Value, value => option.Value = value);
             }
 
             /// <summary> 選択肢のドロップダウンを生成する </summary>
-            public VisualElement CreateEnum(IDebugEnumOption option)
+            private VisualElement CreateEnum(IDebugEnumOption option)
             {
                 var dropdown = new DropdownField(option.Label,new List<string>(option.ChoiceNames), option.SelectedIndex);
                 dropdown.RegisterValueChangedCallback(_ => option.SelectedIndex = dropdown.index);
@@ -271,14 +293,14 @@ namespace UnityCore.Editor.DebugTools
             }
 
             /// <summary> 文字列の入力欄を生成する。確定(Enter・フォーカス外し)時に保存する </summary>
-            public VisualElement CreateString(DebugStringOption option)
+            private VisualElement CreateString(DebugStringOption option)
             {
                 var textField = new TextField(option.Label) { isDelayed = true };
                 return Bind(textField, () => option.Value, value => option.Value = value);
             }
 
             /// <summary> 実行ボタンを生成する。Play中のみの項目は非Play中に押せない </summary>
-            public VisualElement CreateAction(DebugActionOption option)
+            private VisualElement CreateAction(DebugActionOption option)
             {
                 var button = new Button(option.Execute) { text = option.Label };
                 button.AddToClassList("dbg-option-action");

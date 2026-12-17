@@ -24,12 +24,6 @@ namespace UnityCore.DebugTools
             Step = step;
         }
 
-        /// <summary> スライダー行を生成する </summary>
-        public override TRow CreateRow<TRow>(IDebugOptionRowFactory<TRow> factory)
-        {
-            return factory.CreateFloat(this);
-        }
-
         /// <summary> 刻み幅へ丸めたうえで範囲内に収める </summary>
         protected override float Normalize(float value)
         {

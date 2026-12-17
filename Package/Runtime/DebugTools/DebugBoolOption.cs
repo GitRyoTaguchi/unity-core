@@ -19,12 +19,6 @@ namespace UnityCore.DebugTools
         {
         }
 
-        /// <summary> トグル行を生成する </summary>
-        public override TRow CreateRow<TRow>(IDebugOptionRowFactory<TRow> factory)
-        {
-            return factory.CreateBool(this);
-        }
-
         /// <summary> 0/1の整数で保存された値を読み込む </summary>
         protected override bool Load()
         {
