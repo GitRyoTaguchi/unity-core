@@ -316,7 +316,7 @@ namespace UnityCore.UI
                     continue;
                 }
 
-                var item = RentItem();
+                var item = GetItem();
                 activeItems.Add(index, item);
                 ApplyItemLayout(item, index);
                 item.SetViewData(index, viewDataList[index]);
@@ -358,7 +358,7 @@ namespace UnityCore.UI
         }
 
         /// <summary> プールからアイテムを取り出す。空なら新規生成する </summary>
-        private ScrollGridItem RentItem()
+        private ScrollGridItem GetItem()
         {
             var item = pool.Count > 0 ? pool.Pop() : CreateItem();
             item.gameObject.SetActive(true);
