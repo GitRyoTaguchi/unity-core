@@ -310,12 +310,14 @@ namespace UnityCore.UI
 
             for (int index = firstIndex; index <= lastIndex; index++)
             {
-                if (!activeItems.TryGetValue(index, out var item))
+                // 割り当て済みのアイテムは位置もデータも変わらないため触らない。内容の更新はRefreshItem/RefreshAllItemsで行う
+                if (activeItems.ContainsKey(index))
                 {
-                    item = RentItem();
-                    activeItems.Add(index, item);
+                    continue;
                 }
 
+                var item = RentItem();
+                activeItems.Add(index, item);
                 ApplyItemLayout(item, index);
                 item.SetViewData(index, viewDataList[index]);
             }
