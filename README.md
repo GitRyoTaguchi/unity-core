@@ -14,7 +14,7 @@
 | [Logger](Package/Runtime/Logger/README.md) | エディタでだけ出力するログ | `UnityCore` |
 | [ScrollGrid](Package/Runtime/UI/README.md) | 項目を使い回すスクロール Grid | `UnityCore.UI` |
 | [マスタ](Package/Runtime/Master/README.md) | JSON の定義データを ScriptableObject にして使う | `UnityCore.Master` |
-| [デバッグ機能](Package/Runtime/DebugTools/README.md) | 実機用のデバッグメニュー、タップ可視化 | `UnityCore.DebugTools` |
+| [デバッグ機能](Package/Runtime/DebugTools/README.md) | 実機用のデバッグメニュー（フォルダ分け・検索・トグル/スライダー/ドロップダウン/入力/ボタン）、タップ可視化 | `UnityCore.DebugTools` |
 
 ### エディタで使うもの
 
