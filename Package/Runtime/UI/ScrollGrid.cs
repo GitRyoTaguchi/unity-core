@@ -310,12 +310,14 @@ namespace UnityCore.UI
 
             for (int index = firstIndex; index <= lastIndex; index++)
             {
-                if (!activeItems.TryGetValue(index, out var item))
+                // 割り当て済みのアイテムは位置もデータも変わらないため触らない。内容の更新はRefreshItem/RefreshAllItemsで行う
+                if (activeItems.ContainsKey(index))
                 {
-                    item = RentItem();
-                    activeItems.Add(index, item);
+                    continue;
                 }
 
+                var item = GetItem();
+                activeItems.Add(index, item);
                 ApplyItemLayout(item, index);
                 item.SetViewData(index, viewDataList[index]);
             }
@@ -356,7 +358,7 @@ namespace UnityCore.UI
         }
 
         /// <summary> プールからアイテムを取り出す。空なら新規生成する </summary>
-        private ScrollGridItem RentItem()
+        private ScrollGridItem GetItem()
         {
             var item = pool.Count > 0 ? pool.Pop() : CreateItem();
             item.gameObject.SetActive(true);
